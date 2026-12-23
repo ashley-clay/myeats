@@ -9,7 +9,7 @@ async function rules(origin) {
   if (!robots.has(origin)) robots.set(origin, raw(origin + '/robots.txt').then(async r => {
     if (r.status >= 500 || r.status === 429) throw new NotAllowed(`${origin} robots.txt answered ${r.status}`); // the standard says: stay out for now
     const t = r.ok ? await r.text() : ''; return parseRobots(/^\s*</.test(t) ? '' : t);
-  }));
+  }).catch(e => { robots.delete(origin); throw e; }));
   return robots.get(origin);
 }
 /* One request at a time for each site, at least a second apart (longer if the site asks for it). */

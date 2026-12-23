@@ -1,8 +1,8 @@
-// Places to eat near campus, from OpenStreetMap through the public Overpass service.
+// Places to eat near campus, from OpenStreetMap through private.coffee's public Overpass server, about once a week per school.
 // Data © OpenStreetMap contributors, Open Database License. The app shows that credit on the map.
 import { plain } from '../shared.js';
 export const about = 'OpenStreetMap (Overpass)';
-export const URL = 'https://overpass-api.de/api/interpreter';
+export const URL = 'https://overpass.private.coffee/api/interpreter';
 const HALL = /\bdining (?:hall|commons|center|centre)\b|\bcommons dining\b|\brefectory\b/i;
 export const query = ({ lat, lon }, radius) => `[out:json][timeout:60];nwr(around:${radius},${lat},${lon})[name][~"^(amenity|shop)$"~"^(restaurant|cafe|fast_food|food_court|canteen|bakery|ice_cream)$"];out center tags 300;`;
 export function parse(json) {

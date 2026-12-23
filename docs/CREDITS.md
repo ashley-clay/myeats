@@ -5,7 +5,7 @@ myEats stands on other people's generous work.
 ## Data
 
 - Menus and events come from each university's own public pages. Every screen links back to them.
-- Map and places © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Open Database License, through [Overpass](https://overpass-api.de).
+- Map and places © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Open Database License, through the [Overpass server](https://overpass.private.coffee) that private.coffee runs for everyone.
 
 ## In the app
 
