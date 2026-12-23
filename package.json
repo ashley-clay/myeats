@@ -48,7 +48,7 @@
     "vanilla-tilt": "^1.8.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.66.1",
     "ajv": "^8.20.0",
     "browserslist": "^4.30.0",
     "esbuild": "^0.28.2",
