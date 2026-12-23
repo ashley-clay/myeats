@@ -16,11 +16,11 @@ export const allergyWarning = `<p class="warn">${ic('info')}Menus can be wrong o
 
 export function overall(u) {
   const d = u.dining?.status, e = u.events?.status, ok = [d, e].filter(s => s === 'verified').length;
-  return ok === 2 ? 'verified' : ok ? 'partial' : [d, e].includes('awaiting-authorization') ? 'awaiting-authorization' : 'unavailable';
+  return ok === 2 ? 'verified' : ok ? 'partial' : 'unavailable';
 }
 export function sourceBox(u) {
-  const word = { verified: 'Working', partial: 'Partly working', 'awaiting-authorization': 'Waiting for the school’s permission', unavailable: 'Not found yet' }, st = S.status?.universities?.[u.id] || {}, at = x => x?.lastSuccess ? `, last read ${ago(Date.parse(x.lastSuccess))}` : '';
-  return `<ul class="srcs"><li><b>Menus</b><span>${word[u.dining.status]}${at(st.dining)}</span></li><li><b>Events</b><span>${word[u.events.status]}${at(st.events)}</span></li><li><b>Map</b><span>${st.places?.count ? `${st.places.count} places from OpenStreetMap` : 'OpenStreetMap'}</span></li></ul>`;
+  const word = { verified: 'Working', partial: 'Partly working', unavailable: 'Not found yet' }, st = S.status?.universities?.[u.id] || {}, at = x => x?.lastSuccess ? `, last read ${ago(Date.parse(x.lastSuccess))}` : '';
+  return `<ul class="srcs"><li><b>Menus</b><span>${u.dining ? word[u.dining.status] + at(st.dining) : 'Paste your own'}</span></li><li><b>Events</b><span>${word[u.events.status]}${at(st.events)}</span></li><li><b>Map</b><span>${st.places?.count ? `${st.places.count} places from OpenStreetMap` : 'OpenStreetMap'}</span></li></ul>`;
 }
 export function settingsView() {
   const P = S.P, u = school(), o = overall(u), swatch = [...(COLORS.some(c => c[1] === u.colors.felt) ? [] : [[u.short, u.colors.felt]]), ...COLORS];
@@ -35,7 +35,7 @@ export function settingsView() {
   <section class="card"><h3>Location</h3><p class="mute first">${S.here ? 'On for this visit. It never leaves your device.' : 'Off. Distances start from the middle of campus.'}</p>${S.here ? btn('unlocate', 'Turn it off', { cls: 'quiet sm' }) : btn('locate', 'Use my location', { icon: 'locate-fixed', cls: 'quiet sm' })}</section>
   <section class="card app"><h3>Get the app</h3>${installBox()}</section>
   <section class="card"><h3>Your data</h3><p class="mute first">Your profile, plates and log are stored in this browser and nowhere else.</p><label class="check"><input type="checkbox" id="reports-on" ${P.reports ? 'checked' : ''}><span></span>Show food reports from students</label><button type="button" class="lnk" data-act="export">${ic('download')}Export my data</button><button type="button" class="lnk" data-act="import">${ic('upload')}Bring in an export</button><button type="button" class="lnk" data-act="replay">${ic('refresh-cw')}Watch the opening again</button><button type="button" class="lnk" data-act="wipe">${ic('trash-2')}Delete everything</button></section>
-  <section class="card"><h3>About myEats</h3><p>Free, open source, and made by a student. ${UNIVERSITIES.length} schools are in the directory, and anyone can add one.</p><a class="lnk" href="https://github.com/${REPO}" target="_blank" rel="noopener">${ic('github')}See the code on GitHub</a><a class="lnk" href="https://github.com/${REPO}/blob/main/docs/CREDITS.md" target="_blank" rel="noopener">${ic('heart')}Projects myEats is built with</a><p class="mute">myEats isn’t run by any school or dining company. School names belong to their schools.</p></section></div>`;
+  <section class="card"><h3>About myEats</h3><p>Free, open source, and made by a student. It reads live sources at ${UNIVERSITIES.length} schools, and anyone can add one.</p><a class="lnk" href="https://github.com/${REPO}" target="_blank" rel="noopener">${ic('github')}See the code on GitHub</a><a class="lnk" href="https://github.com/${REPO}/blob/main/docs/CREDITS.md" target="_blank" rel="noopener">${ic('heart')}Projects myEats is built with</a><p class="mute">myEats isn’t run by any school or dining company. School names belong to their schools.</p></section></div>`;
 }
 let deferred = null; export const installer = { get ready() { return !!deferred; }, async run() { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; } };
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; const b = $('.card.app'); if (b) b.innerHTML = '<h3>Get the app</h3>' + installBox(); });

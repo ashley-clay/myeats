@@ -72,8 +72,7 @@ export function wireFinder(then) {
 export function helpSchool() {
   const u = school(); openSheet(`<h2>Help connect ${esc(u.short)}</h2><p>Every school in myEats is one small file. If your school posts its menu or events anywhere public, myEats can probably read it.</p>
   <div class="opt"><h3>Tell us where to look</h3><p>Send the web address of your dining menu or events page. No coding.</p><a class="btn go" href="https://github.com/${REPO}/issues/new?${new URLSearchParams({ template: 'add-a-university.yml', title: `[School] ${u.name}`, school: u.name })}" target="_blank" rel="noopener">Suggest a source</a></div>
-  <div class="opt"><h3>Add it yourself</h3><p>The guide takes you from one file to a pull request.</p><a class="btn quiet" href="https://github.com/${REPO}/blob/main/docs/ADD_A_UNIVERSITY.md" target="_blank" rel="noopener">Read the guide</a></div>
-  ${u.dining?.status === 'awaiting-authorization' ? `<div class="opt"><h3>Ask your dining team</h3><p>${esc(u.dining.note || 'The school’s menu system asks automated readers to stay out.')} A yes from them is all it takes.</p><a class="btn quiet" href="https://github.com/${REPO}/blob/main/docs/ASK_YOUR_SCHOOL.md" target="_blank" rel="noopener">Copy a letter to send</a></div>` : ''}`, 'Help connect a school');
+  <div class="opt"><h3>Add it yourself</h3><p>The guide takes you from one file to a pull request.</p><a class="btn quiet" href="https://github.com/${REPO}/blob/main/docs/ADD_A_UNIVERSITY.md" target="_blank" rel="noopener">Read the guide</a></div>`, 'Help connect a school');
 }
 
 /* ---------- pasted menus ---------- */

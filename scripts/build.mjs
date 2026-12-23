@@ -6,7 +6,7 @@ import browserslist from 'browserslist';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadUniversities } from './universities.mjs';
+import { loadUniversities, works } from './universities.mjs';
 import { make } from '../tests/fixtures/make.mjs';
 
 const root = path.resolve(import.meta.dirname, '..'), at = (...p) => path.join(root, ...p), out = at('dist'), fixtures = process.argv.includes('--fixtures');
@@ -15,7 +15,9 @@ fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(path.join(out, 'f
 
 /* The school directory, straight from universities/<id>/config.json. Test schools only exist in a --fixtures build. */
 const list = loadUniversities(at('universities')); if (fixtures) list.push(...loadUniversities(at('tests/fixtures/universities')));
-fs.writeFileSync(at('src/data/universities.json'), JSON.stringify(list.map(({ $schema, ...u }) => u)));
+/* The app only offers schools where something really works. The rest wait in universities/ for someone to connect them. */
+const shown = list.filter(works);
+fs.writeFileSync(at('src/data/universities.json'), JSON.stringify(shown.map(({ $schema, ...u }) => u)));
 
 /* Icons: only the ones the app uses. */
 const names = [...new Set(fs.readdirSync(at('src'), { recursive: true }).filter(f => f.endsWith('.js')).flatMap(f => [...read('src/' + f).matchAll(/(?:ic\(|icon: )'([a-z0-9-]+)'/g)].map(m => m[1])).concat('utensils', 'ticket', 'map-pin', 'book-open', 'settings-2', 'coffee', 'sandwich', 'truck', 'megaphone'))];
@@ -41,4 +43,4 @@ const files = ['./', ...fs.readdirSync(out, { recursive: true }).map(f => f.spli
 const version = crypto.createHash('sha1').update(files.filter(f => f !== './').map(f => fs.readFileSync(path.join(out, f))).reduce((h, b) => h + crypto.createHash('sha1').update(b).digest('hex'), fs.readFileSync(path.join(out, 'index.html'), 'utf8'))).digest('hex').slice(0, 10);
 fs.writeFileSync(path.join(out, 'sw.js'), read('web/sw.js').replace('__VERSION__', version).replace('__FILES__', JSON.stringify(files)));
 const kb = f => Math.round(fs.statSync(path.join(out, f)).size / 1024);
-console.log(`Built ${list.length} schools, app.js ${kb('app.js')} KB, ${Object.keys(made.metafile.outputs).length} script files, version ${version}`);
+console.log(`Built ${shown.length} of ${list.length} schools, app.js ${kb('app.js')} KB, ${Object.keys(made.metafile.outputs).length} script files, version ${version}`);

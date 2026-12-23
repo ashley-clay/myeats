@@ -3,9 +3,9 @@
   "title": "A school in myEats",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "short", "domain", "city", "state", "location", "timezone", "colors", "dining", "events", "places"],
+  "required": ["id", "name", "short", "domain", "city", "state", "location", "timezone", "colors", "events", "places"],
   "definitions": {
-    "status": { "enum": ["verified", "awaiting-authorization", "unavailable"], "description": "verified only after `npm run check-school` read real data from it" },
+    "status": { "enum": ["verified", "unavailable"], "description": "verified only after `npm run check-school` read real data from it" },
     "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
     "day": { "type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$" }
   },
@@ -22,7 +22,7 @@
     "timezone": { "type": "string" },
     "colors": { "type": "object", "additionalProperties": false, "required": ["felt", "letters"], "properties": { "felt": { "type": "string", "pattern": "^#[0-9a-f]{6}$" }, "letters": { "type": "string", "pattern": "^#[0-9a-f]{6}$" } } },
     "dining": {
-      "type": "object", "additionalProperties": false, "required": ["status", "page"],
+      "type": "object", "description": "Leave this out if the menu site blocks apps or asks them to stay out", "additionalProperties": false, "required": ["status", "page"],
       "properties": { "status": { "$ref": "#/definitions/status" }, "connector": { "type": "string" }, "url": { "$ref": "#/definitions/url" }, "page": { "$ref": "#/definitions/url", "description": "The menu page a student would open" }, "options": { "type": "object" }, "verifiedOn": { "$ref": "#/definitions/day" }, "note": { "type": "string" } },
       "if": { "properties": { "status": { "const": "verified" } } }, "then": { "required": ["connector", "url", "verifiedOn"] }, "else": { "required": ["note"] }
     },

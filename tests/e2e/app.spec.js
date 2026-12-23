@@ -25,8 +25,8 @@ test('schools never mix: menus, events, map and saved plates', async ({ page }) 
   await page.locator('#nav a[href="#campus"]').click(); await expect(page.locator('#app')).toContainText('Magnolia'); await page.locator('[data-act=ctab][data-k=map]').click(); await expect(page.locator('#mapside')).toContainText('Southtest'); await expect(page.locator('#mapside')).not.toContainText('Northtest');
   expect([...new Set(asked)]).toEqual(['test-south']);
 });
-test('a school with nothing connected shows nothing from anywhere else', async ({ page }) => {
-  await start(page, 'plate', { school: 'caltech' }); await expect(page.locator('#plate')).toContainText('aren’t connected yet'); await page.locator('#nav a[href="#discover"]').click(); await page.waitForTimeout(500);
+test('a school without menus shows nothing from anywhere else', async ({ page }) => {
+  await start(page, 'plate', { school: 'duke' }); await expect(page.locator('#plate')).toContainText('Free food events are live for Duke'); await page.locator('#nav a[href="#discover"]').click(); await page.waitForTimeout(500);
   expect(await page.locator('#app').innerText()).not.toMatch(/Northtest|Southtest|Vanderbilt/i); await expect(page.locator('.ticket, .tick')).toHaveCount(0);
 });
 test('allergies and diet keep food off the plate', async ({ page }) => {
@@ -70,4 +70,7 @@ test('works without 3D', async ({ page }) => {
 test('the 3D scene rests when it isn’t on screen', async ({ page }) => {
   await start(page); await expect(plate(page).first()).toBeVisible(); await page.locator('#nav a[href="#settings"]').click(); await page.waitForTimeout(600);
   const draws = await page.evaluate(() => new Promise(r => { let n = 0; const P = WebGL2RenderingContext.prototype, d = P.drawElements; P.drawElements = function (...a) { n++; return d.apply(this, a); }; setTimeout(() => r(n), 800); })); expect(draws).toBe(0);
+});
+test('a school that left myEats sends you back to pick one', async ({ page }) => {
+  await page.addInitScript(p => localStorage.setItem('myeats2.profile', JSON.stringify(p)), { ...PROFILE, school: 'no-longer-here' }); await page.goto('./#plate'); await expect(page.getByRole('heading', { level: 1 })).toContainText('Your campus has food'); await expect(page.locator('#plate')).toHaveCount(0);
 });

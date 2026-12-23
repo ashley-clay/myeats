@@ -16,11 +16,6 @@
     "felt": "#8c1515",
     "letters": "#ffffff"
   },
-  "dining": {
-    "status": "unavailable",
-    "page": "https://www.stanford.edu",
-    "note": "No open menu source found yet. You can help add one."
-  },
   "events": {
     "status": "verified",
     "sources": [

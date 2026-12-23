@@ -36,7 +36,7 @@ Copy the shape from a school that already uses it: [MIT](../universities/mit/con
 - Open `https://the-site.edu/robots.txt`. If it disallows the page for `*`, we stay out. The collector checks this too and will refuse.
 - No private keys, no app passwords, no getting around a block.
 
-If the answer is no, set the status to `awaiting-authorization`, say why in `note`, and send your dining team [this letter](ASK_YOUR_SCHOOL.md).
+If the answer is no, leave that source out of the file. We don't list systems that say no. If your school gives written permission later ([here's a letter](ASK_YOUR_SCHOOL.md)), it can come in then.
 
 As of December 2026, Nutrislice, NetNutrition and Dine On Campus either ask automated readers to stay out or turn them away. A yes from your school changes that.
 
@@ -52,7 +52,6 @@ Compare a few dishes and events with the school's own page. If they match, set `
 | Status | When to use it |
 | --- | --- |
 | `verified` | You ran the check and it matched |
-| `awaiting-authorization` | It exists, but the school's system says no to automated readers |
 | `unavailable` | Nothing open was found, or it isn't tested yet. Say what's missing in `note` |
 
 A school with both sources verified shows as "Fully verified" in the app. One of two shows as "Partly connected".

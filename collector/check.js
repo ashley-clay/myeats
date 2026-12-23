@@ -8,8 +8,8 @@ import { readMenu, readEvents } from './school.js';
 const [id, day] = process.argv.slice(2), u = loadUniversities().find(x => x.id === id);
 if (!u) { console.error(`Which school? Use a folder name from universities/, like: npm run check-school -- mit`); process.exit(1); }
 let ok = true; const bad = m => { ok = false; console.log('  PROBLEM: ' + m); };
-console.log(`${u.name}\n\nMenus (${u.dining.status})`);
-if (!u.dining.connector) console.log(`  ${u.dining.note}`);
+console.log(`${u.name}\n\nMenus (${u.dining?.status || 'left out'})`);
+if (!u.dining?.connector) console.log(`  ${u.dining?.note || 'This school’s menu site asks apps to stay out.'}`);
 else try {
   const m = await readMenu(u, day || dayKey(new Date(), u.timezone)); if (!m.halls.length) bad(`no menu came back for ${m.date}. If the halls are closed, try a day when they're open.`);
   for (const h of m.halls) { console.log(`  ${h.name}: ${Object.entries(h.meals).map(([k, l]) => `${k} ${l.length} dishes`).join(', ')}`); for (const i of Object.values(h.meals)[0].slice(0, 3)) console.log(`    ${i.name}${i.cal != null ? `, ${i.cal} calories` : ''}${i.allergens ? `, has ${i.allergens.join(', ')}` : ''}`); }

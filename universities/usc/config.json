@@ -19,9 +19,27 @@
     "letters": "#ffcc00"
   },
   "dining": {
-    "status": "unavailable",
+    "status": "verified",
+    "connector": "usc",
+    "url": "https://hospitality.usc.edu/wp-json/hsp-api/v1/get-res-dining-menus",
     "page": "https://hospitality.usc.edu/dining-hall-menus/",
-    "note": "USC posts menus online. Nobody has written the reader for them yet."
+    "options": {
+      "halls": [
+        [
+          "evk",
+          "Everybody's Kitchen"
+        ],
+        [
+          "parkside",
+          "Parkside"
+        ],
+        [
+          "university-village",
+          "USC Village"
+        ]
+      ]
+    },
+    "verifiedOn": "2026-12-23"
   },
   "events": {
     "status": "unavailable",

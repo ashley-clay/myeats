@@ -6,7 +6,7 @@ import { foodIn, openTo } from '../connectors/food-words.js';
 import { miles } from '../src/core/geo.js';
 import * as web from './http.js';
 
-export const todayOnly = u => !!MENUS[u.dining.connector]?.todayOnly;
+export const todayOnly = u => !!MENUS[u.dining?.connector]?.todayOnly;
 const stamp = () => new Date().toISOString();
 
 export async function readMenu(u, date, http = web) {

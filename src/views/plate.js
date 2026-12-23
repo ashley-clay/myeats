@@ -26,7 +26,7 @@ export function menuNote() {
   if (S.menu?.offline) return note('You’re offline. This is the last menu saved on this device.');
   if (halls().length) return '';
   if (S.menuState === 'error') return note('Couldn’t reach the menus. Check your connection.', btn('reload', 'Try again', { cls: 'sm' }));
-  if (!live(u.dining)) return note(u.dining.status === 'awaiting-authorization' ? `${esc(u.short)}’s menu system asks apps to stay out until the school says yes. Paste today’s menu and you’re set.` : `${esc(u.short)}’s menus aren’t connected yet. Paste today’s menu and you’re set.`, ask);
+  if (!live(u.dining)) return note(live(u.events) ? `Free food events are live for ${esc(u.short)}. To build plates, paste today’s menu.` : `${esc(u.short)}’s menus aren’t connected yet. Paste today’s menu and you’re set.`, ask);
   const next = (S.status?.universities?.[u.id]?.dining?.days || []).find(d => d > S.day);
   return note(`No menu is posted for ${esc(u.short)} today. The dining halls may be closed.${next ? ` The next posted menu is for ${longDay(next)}.` : ''}`, ask);
 }

@@ -18,8 +18,8 @@
   },
   "dining": {
     "status": "unavailable",
-    "page": "https://www.brown.edu",
-    "note": "No open menu source found yet. You can help add one."
+    "page": "https://menus.dining.brown.edu",
+    "note": "Brown’s menu page is public, but its feed didn’t answer our reader in December 2026. It needs another try."
   },
   "events": {
     "status": "verified",

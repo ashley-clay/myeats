@@ -4,7 +4,7 @@
 //   npm run collect -- mit duke     only these schools
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadUniversities } from '../scripts/universities.mjs';
+import { loadUniversities, works } from '../scripts/universities.mjs';
 import { addDays, dayKey } from '../src/core/dates.js';
 import { readMenu, readEvents, readPlaces, todayOnly } from './school.js';
 
@@ -17,7 +17,7 @@ const log = [], say = (id, what, line) => { log.push([id, what, line]); console.
 async function menus(u) {
   const dir = path.join(root, u.id, 'menus'), today = dayKey(new Date(), u.timezone);
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (f.slice(0, 10) < today) fs.rmSync(path.join(dir, f)); // past days aren't kept
-  if (u.dining.status !== 'verified') return { status: u.dining.status, lastSuccess: null, days: [] };
+  if (u.dining?.status !== 'verified') return { status: 'unavailable', lastSuccess: null, days: [] };
   let failed = 0, dishes = 0, lastError = '';
   for (let i = 0; i < (todayOnly(u) ? 1 : 7); i++) {
     const date = addDays(today, i), file = `${u.id}/menus/${date}.json`, old = load(file); if (age(old) < (i < 2 ? 3 : 20) * HOUR) continue;
@@ -39,7 +39,10 @@ async function places(list) {
   for (let i = 0; i < old.length && Date.now() < end; i += 4) { const some = old.slice(i, i + 4); for (let n = 1; n < 4; n++) try { for (const d of await readPlaces(some)) { save(`${d.university}/places.json`, d); say(d.university, 'places', `${d.places.length} near campus`); } break; } catch (e) { if (n === 3) some.forEach(u => say(u.id, 'places', `FAILED ${e.message}`)); else await new Promise(r => setTimeout(r, n * 10000)); } }
 }
 
-const list = loadUniversities().filter(u => !only.length || only.includes(u.id)), status = { builtAt: new Date().toISOString(), universities: load('status.json')?.universities || {} };
+/* A school that was removed takes its saved files with it. */
+const keep = new Set(loadUniversities().filter(works).map(u => u.id));
+if (fs.existsSync(root)) for (const d of fs.readdirSync(root, { withFileTypes: true })) if (d.isDirectory() && !keep.has(d.name)) fs.rmSync(path.join(root, d.name), { recursive: true });
+const list = loadUniversities().filter(works).filter(u => !only.length || only.includes(u.id)), status = { builtAt: new Date().toISOString(), universities: Object.fromEntries(Object.entries(load('status.json')?.universities || {}).filter(([id]) => keep.has(id))) };
 await Promise.all(list.map(async u => { const [m, e] = await Promise.all([menus(u), events(u)]); status.universities[u.id] = { dining: m, events: e }; }).concat(places(list)));
 for (const u of list) status.universities[u.id].places = { count: load(`${u.id}/places.json`)?.places.length || 0 };
 save('status.json', status);

@@ -16,11 +16,6 @@
     "felt": "#4a92cf",
     "letters": "#fff6e4"
   },
-  "dining": {
-    "status": "awaiting-authorization",
-    "page": "https://www.tufts.edu",
-    "note": "Tufts menus are posted through Nutrislice, which asks apps not to read them without permission."
-  },
   "events": {
     "status": "verified",
     "sources": [

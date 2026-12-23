@@ -26,7 +26,7 @@ export function init(canvas) {
   held = !!window.__hold; buildStars(); return true;
 }
 let lampsIn;
-function fit() { if (!host) return; const r = host.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); narrow = W / H < .85; R.setPixelRatio(Math.min(devicePixelRatio || 1, W * H > 9e5 ? 1.5 : 2)); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+function fit() { if (!host) return; const r = host.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); narrow = W / H < .85; R.setPixelRatio(Math.max(.75, Math.min(devicePixelRatio || 1, W * H > 9e5 ? 1.5 : 2) * ease)); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
 const vh = () => 2 * cam.position.z * Math.tan(cam.fov * Math.PI / 360), vw = () => vh() * cam.aspect;
 let ro, held = false;
 export function mount(el, m) { if (!ok()) return; host = el; if (R.domElement.parentNode !== el) el.prepend(R.domElement); ro?.disconnect(); ro = new ResizeObserver(fit); ro.observe(el); mode = m; fit(); for (const k in groups) groups[k].visible = false; if (m === 'story') { ensureStory(); burger.visible = spiral.visible = true; } if (m === 'meal') { ensureMeal(); mealG.visible = true; } if (m === 'one' && oneG) oneG.visible = true; stars.visible = m === 'story' || starOn; play(); }
@@ -152,7 +152,10 @@ export const doneOne = () => { oneG?.clear(); };
 function tickOne(dt) { if (!oneG) return; O.v = mix(.5, O.v, Math.exp(-dt * 2)); O.r += O.v * dt; damp(O, 'x', .22 + O.tx, .1, dt); damp(O, 's', Math.min(1.75, vw() / 2.6), .16, dt); oneG.rotation.set(O.x, O.r, 0); oneG.position.y = Math.sin(clock) * .05; oneG.scale.setScalar(O.s); }
 function tickMeal(dt) { if (cur) layout(cur, dt); old = old.filter(m => { layout(m, dt, true); if (m.t > .7) { for (const { h } of m.items) h.clear(); mealG.remove(m.g); return false; } return true; }); }
 
-function loop(t) { raf = requestAnimationFrame(loop); step(Math.min(.05, (t - last) / 1000 || .016)); last = t; }
+/* On a slow phone or computer, draw fewer pixels so the plate stays smooth. */
+let ease = 1, slow = 0;
+function pace(ms) { if (ms > 500) return; slow = ms > 45 ? slow + 1 : Math.max(0, slow - 1); if (slow > 14 && ease > .4) { ease *= .65; slow = 0; fit(); } }
+function loop(t) { raf = requestAnimationFrame(loop); pace(t - last); step(Math.min(.05, (t - last) / 1000 || .016)); last = t; }
 export function step(dt) {
   if (!ok() || !host) return; clock += calm ? 0 : dt; damp(ptr, 'x', ptr.tx, .22, dt); damp(ptr, 'y', ptr.ty, .22, dt); if (!ptr.on) { ptr.tx *= Math.exp(-dt * .5); ptr.ty *= Math.exp(-dt * .5); }
   damp(view, 'p', view.tp || 0, .09, dt); damp(view, 'q', view.tq || 0, .1, dt); damp(view, 'sp', view.ts || 0, .12, dt);

@@ -16,11 +16,6 @@
     "felt": "#b31b1b",
     "letters": "#ffffff"
   },
-  "dining": {
-    "status": "awaiting-authorization",
-    "page": "https://now.dining.cornell.edu",
-    "note": "Cornell posts menus online, but its site asks apps not to read them."
-  },
   "events": {
     "status": "verified",
     "sources": [

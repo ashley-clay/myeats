@@ -47,8 +47,8 @@ Open **[ashley-clay.github.io/myeats](https://ashley-clay.github.io/myeats/)** a
 
 A source counts as **Working** only after it was read for real and checked. The dates are in each school's file.
 
-- **Needs permission** means the school's system asks automated readers to stay out, so myEats does. [This letter](docs/ASK_YOUR_SCHOOL.md) asks them for a yes.
 - **Open** means nobody has connected it yet. **That's the best way to help.**
+- **Paste your own** means the menu site asks apps to stay out, so myEats doesn't read it. You can still paste today's menu.
 
 | University | Menus | Events |
 | --- | --- | --- |
@@ -56,17 +56,17 @@ A source counts as **Working** only after it was read for real and checked. The 
 | [Boston University](universities/boston-university/config.json) | Open | Working |
 | [Brown University](universities/brown/config.json) | Open | Working |
 | [Case Western Reserve University](universities/case-western/config.json) | Working | Working |
-| [Cornell University](universities/cornell/config.json) | Needs permission | Working |
+| [Cornell University](universities/cornell/config.json) | Paste your own | Working |
 | [Duke University](universities/duke/config.json) | Open | Working |
 | [Emory University](universities/emory/config.json) | Working | Working |
 | [Lehigh University](universities/lehigh/config.json) | Open | Working |
 | [Massachusetts Institute of Technology](universities/mit/config.json) | Working | Working |
 | [New York University](universities/nyu/config.json) | Open | Working |
 | [Northeastern University](universities/northeastern/config.json) | Open | Working |
-| [Princeton University](universities/princeton/config.json) | Working | Needs permission |
-| [Stanford University](universities/stanford/config.json) | Open | Working |
+| [Princeton University](universities/princeton/config.json) | Working | Open |
+| [Stanford University](universities/stanford/config.json) | Paste your own | Working |
 | [The University of Texas at Austin](universities/ut-austin/config.json) | Working | Working |
-| [Tufts University](universities/tufts/config.json) | Needs permission | Working |
+| [Tufts University](universities/tufts/config.json) | Paste your own | Working |
 | [University of California, Berkeley](universities/uc-berkeley/config.json) | Working | Working |
 | [University of California, Davis](universities/uc-davis/config.json) | Open | Working |
 | [University of California, Irvine](universities/uc-irvine/config.json) | Open | Working |
@@ -78,37 +78,30 @@ A source counts as **Working** only after it was read for real and checked. The 
 | [University of Notre Dame](universities/notre-dame/config.json) | Open | Working |
 | [University of Pennsylvania](universities/penn/config.json) | Working | Open |
 | [University of Rochester](universities/rochester/config.json) | Open | Working |
+| [University of Southern California](universities/usc/config.json) | Working | Open |
 | [University of Washington](universities/washington/config.json) | Open | Working |
 | [University of Wisconsin-Madison](universities/wisconsin/config.json) | Open | Working |
-| [Vanderbilt University](universities/vanderbilt/config.json) | Needs permission | Working |
+| [Vanderbilt University](universities/vanderbilt/config.json) | Paste your own | Working |
 | [Villanova University](universities/villanova/config.json) | Working | Open |
 | [Wake Forest University](universities/wake-forest/config.json) | Open | Working |
 | [Washington University in St. Louis](universities/washu/config.json) | Open | Working |
 
-<details><summary>The other 20 schools</summary>
+<details><summary>12 schools waiting for someone to connect them</summary>
 
-| University | Menus | Events |
-| --- | --- | --- |
-| [California Institute of Technology](universities/caltech/config.json) | Open | Open |
-| [Carnegie Mellon University](universities/carnegie-mellon/config.json) | Open | Open |
-| [Columbia University](universities/columbia/config.json) | Needs permission | Open |
-| [Dartmouth College](universities/dartmouth/config.json) | Open | Needs permission |
-| [Georgetown University](universities/georgetown/config.json) | Open | Open |
-| [Georgia Institute of Technology](universities/georgia-tech/config.json) | Open | Open |
-| [Harvard University](universities/harvard/config.json) | Needs permission | Open |
-| [Johns Hopkins University](universities/johns-hopkins/config.json) | Open | Open |
-| [Northwestern University](universities/northwestern/config.json) | Open | Open |
-| [Rice University](universities/rice/config.json) | Open | Open |
-| [Rutgers University-New Brunswick](universities/rutgers/config.json) | Needs permission | Open |
-| [The Ohio State University](universities/ohio-state/config.json) | Open | Open |
-| [University of Chicago](universities/uchicago/config.json) | Open | Open |
-| [University of Florida](universities/florida/config.json) | Open | Open |
-| [University of Illinois Urbana-Champaign](universities/illinois/config.json) | Open | Needs permission |
-| [University of Michigan](universities/michigan/config.json) | Needs permission | Needs permission |
-| [University of North Carolina at Chapel Hill](universities/unc/config.json) | Needs permission | Open |
-| [University of Southern California](universities/usc/config.json) | Open | Open |
-| [University of Virginia](universities/virginia/config.json) | Open | Open |
-| [Yale University](universities/yale/config.json) | Needs permission | Needs permission |
+These have a starter file but don't show in the app yet.
+
+- [California Institute of Technology](universities/caltech/config.json)
+- [Carnegie Mellon University](universities/carnegie-mellon/config.json)
+- [Georgetown University](universities/georgetown/config.json)
+- [Georgia Institute of Technology](universities/georgia-tech/config.json)
+- [Johns Hopkins University](universities/johns-hopkins/config.json)
+- [Northwestern University](universities/northwestern/config.json)
+- [Rice University](universities/rice/config.json)
+- [The Ohio State University](universities/ohio-state/config.json)
+- [University of Chicago](universities/uchicago/config.json)
+- [University of Florida](universities/florida/config.json)
+- [University of Illinois Urbana-Champaign](universities/illinois/config.json)
+- [University of Virginia](universities/virginia/config.json)
 
 </details>
 

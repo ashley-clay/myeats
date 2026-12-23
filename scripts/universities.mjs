@@ -11,6 +11,7 @@ export function problems(u, folder) {
   if (u.timezone) try { new Intl.DateTimeFormat('en-US', { timeZone: u.timezone }); } catch { out.push(`"${u.timezone}" isn't a time zone`); }
   return out;
 }
+export const works = u => u.dining?.status === 'verified' || u.events.status === 'verified';
 export function loadUniversities(dir = path.join(root, 'universities')) {
   return fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => {
     const file = path.join(dir, d.name, 'config.json'), u = JSON.parse(fs.readFileSync(file, 'utf8')), bad = problems(u, d.name);

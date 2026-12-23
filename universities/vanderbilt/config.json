@@ -18,11 +18,6 @@
     "felt": "#1c1a17",
     "letters": "#d8b56a"
   },
-  "dining": {
-    "status": "awaiting-authorization",
-    "page": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
-    "note": "Vanderbilt menus are posted through NetNutrition, which asks apps not to read them without permission."
-  },
   "events": {
     "status": "verified",
     "sources": [

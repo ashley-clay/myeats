@@ -25,9 +25,9 @@
     "note": "Illinois has a menu feed, but it was empty over winter break, so it still needs a test."
   },
   "events": {
-    "status": "awaiting-authorization",
+    "status": "unavailable",
     "sources": [],
-    "note": "Illinois has an events calendar, but its site asks apps not to read the feeds."
+    "note": "No open event feed found yet."
   },
   "places": {
     "connector": "openstreetmap",
