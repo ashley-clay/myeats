@@ -1,10 +1,13 @@
 // Places to eat near campus, from OpenStreetMap through private.coffee's public Overpass server, about once a week per school.
 // Data © OpenStreetMap contributors, Open Database License. The app shows that credit on the map.
 import { plain } from '../shared.js';
+import { miles } from '../../src/core/geo.js';
 export const about = 'OpenStreetMap (Overpass)';
 export const URL = 'https://overpass.private.coffee/api/interpreter';
 const HALL = /\bdining (?:hall|commons|center|centre)\b|\bcommons dining\b|\brefectory\b/i;
-export const query = ({ lat, lon }, radius) => `[out:json][timeout:60];nwr(around:${radius},${lat},${lon})[name][~"^(amenity|shop)$"~"^(restaurant|cafe|fast_food|food_court|canteen|bakery|ice_cream)$"];out center tags 300;`;
+const near = (radius, { lat, lon }) => `(around:${radius},${lat},${lon})`;
+/* A few schools share one question, so the free server gets as few requests as possible. */
+export const query = spots => `[out:json][timeout:90];(${spots.map(({ location, radius }) => `nwr${near(radius, location)}[amenity~"^(restaurant|cafe|fast_food|food_court|canteen|ice_cream)$"][name];nwr${near(radius, location)}[shop=bakery][name];`).join('')});out center tags;`;
 export function parse(json) {
   const seen = new Set, out = [];
   for (const e of json.elements || []) {
@@ -15,4 +18,9 @@ export function parse(json) {
   }
   return out;
 }
-export async function read({ location, radius, http }) { return parse(await http.getJson(`${URL}?${new URLSearchParams({ data: query(location, radius) })}`, { timeout: 90000 })); }
+/* spots: [{ location, radius }]. Returns one list for each, in the same order. */
+export async function read({ spots, http }) {
+  const text = await http.getText(`${URL}?${new URLSearchParams({ data: query(spots) })}`, { timeout: 120000 }); if (!text.trim().startsWith('{')) throw new Error('the map server is busy');
+  const d = JSON.parse(text); if (/error|timed out/i.test(d.remark || '')) throw new Error('the map server ran out of time');
+  const all = parse(d); return spots.map(({ location, radius }) => all.map(p => [miles(location, p), p]).filter(([m]) => m < radius / 1609).sort((a, b) => a[0] - b[0]).slice(0, 250).map(x => x[1]));
+}

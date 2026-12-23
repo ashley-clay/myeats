@@ -33,13 +33,15 @@ async function events(u) {
   if (age(load(file)) > 2 * HOUR) try { const { read, ...d } = await readEvents(u); save(file, d); say(u.id, 'events', `${d.events.length} with food, from ${read} listed`); } catch (e) { problem = true; say(u.id, 'events', `FAILED ${e.message}`); }
   return { lastSuccess: load(file)?.fetchedAt || null, ...(problem ? { problem } : {}) };
 }
-async function places(u) {
-  const file = `${u.id}/places.json`; if (!skipPlaces && age(load(file)) > 7 * 24 * HOUR) for (let n = 1; n < 4; n++) try { const d = await readPlaces(u); save(file, d); say(u.id, 'places', `${d.places.length} near campus`); break; } catch (e) { if (n === 3) say(u.id, 'places', `FAILED ${e.message}`); else await new Promise(r => setTimeout(r, n * 15000)); }
-  return { count: load(file)?.places.length || 0 };
+/* Places barely change, so each school is asked about once a week, four schools to a request. What fails is tried again next time. */
+async function places(list) {
+  const old = skipPlaces ? [] : list.filter(u => age(load(`${u.id}/places.json`)) > 7 * 24 * HOUR), end = Date.now() + 8 * 6e4;
+  for (let i = 0; i < old.length && Date.now() < end; i += 4) { const some = old.slice(i, i + 4); for (let n = 1; n < 4; n++) try { for (const d of await readPlaces(some)) { save(`${d.university}/places.json`, d); say(d.university, 'places', `${d.places.length} near campus`); } break; } catch (e) { if (n === 3) some.forEach(u => say(u.id, 'places', `FAILED ${e.message}`)); else await new Promise(r => setTimeout(r, n * 10000)); } }
 }
 
 const list = loadUniversities().filter(u => !only.length || only.includes(u.id)), status = { builtAt: new Date().toISOString(), universities: load('status.json')?.universities || {} };
-await Promise.all(list.map(async u => { const [m, e, p] = await Promise.all([menus(u), events(u), places(u)]); status.universities[u.id] = { dining: m, events: e, places: p }; }));
+await Promise.all(list.map(async u => { const [m, e] = await Promise.all([menus(u), events(u)]); status.universities[u.id] = { dining: m, events: e }; }).concat(places(list)));
+for (const u of list) status.universities[u.id].places = { count: load(`${u.id}/places.json`)?.places.length || 0 };
 save('status.json', status);
 const bad = log.filter(l => l[2].startsWith('FAILED')); console.log(`\nDone. ${list.length} schools, ${bad.length} sources failed.`);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Menus and events\n\n| School | Source | Result |\n| --- | --- | --- |\n${log.sort().map(l => `| ${l[0]} | ${l[1]} | ${l[2].replace(/\|/g, '/').slice(0, 160)} |`).join('\n')}\n`);

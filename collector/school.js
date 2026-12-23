@@ -32,4 +32,4 @@ export async function readEvents(u, http = web, days = 45) {
   if (failed.length === u.events.sources.length) throw new Error(failed.join('. '));
   return { university: u.id, fetchedAt: stamp(), read: all.length, events: foodEvents(all, u) };
 }
-export async function readPlaces(u, http = web) { return { university: u.id, fetchedAt: stamp(), places: await places.read({ location: u.location, radius: u.places.radius, http }) }; }
+export async function readPlaces(schools, http = web) { const lists = await places.read({ spots: schools.map(u => ({ location: u.location, radius: u.places.radius })), http }); return schools.map((u, i) => ({ university: u.id, fetchedAt: stamp(), places: lists[i] })); }
