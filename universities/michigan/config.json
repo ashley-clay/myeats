@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "id": "michigan",
+  "name": "University of Michigan",
+  "short": "Michigan",
+  "domain": "umich.edu",
+  "aliases": [
+    "UMich",
+    "U of M",
+    "University of Michigan-Ann Arbor"
+  ],
+  "city": "Ann Arbor",
+  "state": "MI",
+  "location": {
+    "lat": 42.278,
+    "lon": -83.7382
+  },
+  "timezone": "America/Detroit",
+  "colors": {
+    "felt": "#0a2a4d",
+    "letters": "#ffcb05"
+  },
+  "dining": {
+    "status": "awaiting-authorization",
+    "page": "https://dining.umich.edu",
+    "note": "Michigan posts menus online, but the site turned our reader away."
+  },
+  "events": {
+    "status": "awaiting-authorization",
+    "sources": [],
+    "note": "Michigan has an events calendar, but the site turned our reader away."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

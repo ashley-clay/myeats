@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "id": "dartmouth",
+  "name": "Dartmouth College",
+  "short": "Dartmouth",
+  "domain": "dartmouth.edu",
+  "aliases": [],
+  "city": "Hanover",
+  "state": "NH",
+  "location": {
+    "lat": 43.7044,
+    "lon": -72.2887
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#00693e",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.dartmouth.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "awaiting-authorization",
+    "sources": [],
+    "note": "Dartmouth has an events calendar, but the site turned our reader away."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

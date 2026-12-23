@@ -1,0 +1,7 @@
+{
+  "id": "test-north", "name": "Northtest University", "short": "Northtest", "domain": "test-north.example", "aliases": [], "city": "Testville", "state": "TS",
+  "location": { "lat": 40, "lon": -90 }, "timezone": "America/Chicago", "colors": { "felt": "#1f5b3a", "letters": "#ffffff" },
+  "dining": { "status": "verified", "connector": "fixture", "url": "https://test-north.example/menu", "page": "https://test-north.example/menu", "verifiedOn": "2026-01-01" },
+  "events": { "status": "verified", "sources": [{ "connector": "fixture", "name": "Test calendar", "url": "https://test-north.example/events", "page": "https://test-north.example/events", "verifiedOn": "2026-01-01" }] },
+  "places": { "connector": "openstreetmap", "radius": 1500 }
+}

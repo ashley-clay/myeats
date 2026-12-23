@@ -1,0 +1,18 @@
+# Food goes fast. This closes student food reports after a day so the list stays true.
+name: Close old food reports
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  close:
+    if: github.repository == 'ashley-clay/myeats'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issues = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, labels: 'food-report', state: 'open', per_page: 100 });
+            for (const i of issues) if (Date.now() - Date.parse(i.created_at) > 24 * 36e5) await github.rest.issues.update({ ...context.repo, issue_number: i.number, state: 'closed', state_reason: 'completed' });

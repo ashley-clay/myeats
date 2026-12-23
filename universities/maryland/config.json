@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema.json",
+  "id": "maryland",
+  "name": "University of Maryland, College Park",
+  "short": "Maryland",
+  "domain": "umd.edu",
+  "aliases": [
+    "UMD",
+    "University of Maryland-College Park"
+  ],
+  "city": "College Park",
+  "state": "MD",
+  "location": {
+    "lat": 38.9869,
+    "lon": -76.9426
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#d4182d",
+    "letters": "#ffd520"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "foodpro",
+    "url": "https://nutrition.umd.edu/longmenu.aspx",
+    "page": "https://nutrition.umd.edu",
+    "options": {
+      "halls": [
+        [
+          "19",
+          "Yahentamitsi Dining Hall"
+        ],
+        [
+          "16",
+          "South Campus Dining Hall"
+        ],
+        [
+          "51",
+          "251 North"
+        ]
+      ],
+      "meals": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ]
+    },
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

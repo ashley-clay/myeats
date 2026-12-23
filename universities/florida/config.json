@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "id": "florida",
+  "name": "University of Florida",
+  "short": "Florida",
+  "domain": "ufl.edu",
+  "aliases": [
+    "UF"
+  ],
+  "city": "Gainesville",
+  "state": "FL",
+  "location": {
+    "lat": 29.6465,
+    "lon": -82.3533
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#0a35a0",
+    "letters": "#ff7a1f"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.ufl.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

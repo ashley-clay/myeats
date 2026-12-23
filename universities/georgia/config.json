@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "id": "georgia",
+  "name": "University of Georgia",
+  "short": "Georgia",
+  "domain": "uga.edu",
+  "aliases": [
+    "UGA"
+  ],
+  "city": "Athens",
+  "state": "GA",
+  "location": {
+    "lat": 33.9519,
+    "lon": -83.3745
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#b3102b",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://dining.uga.edu",
+    "note": "We could not find a daily UGA menu that is posted for everyone."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "UGA Calendar",
+        "url": "https://calendar.uga.edu/api/2/events",
+        "page": "https://calendar.uga.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema.json",
+  "id": "villanova",
+  "name": "Villanova University",
+  "short": "Villanova",
+  "domain": "villanova.edu",
+  "aliases": [
+    "Nova"
+  ],
+  "city": "Villanova",
+  "state": "PA",
+  "location": {
+    "lat": 40.037,
+    "lon": -75.343
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#0b2a5c",
+    "letters": "#7fb4e8"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "villanova",
+    "url": "https://webapps.villanova.edu/dininghallmenu/form_confirmation_proxy.jsp?template=no",
+    "page": "https://www.villanova.edu/villanova/services/dining.html",
+    "options": {
+      "halls": [
+        [
+          "DOUGHERTY HALL",
+          "Dougherty Hall"
+        ],
+        [
+          "ST MARYS HALL",
+          "St. Mary’s Hall"
+        ],
+        [
+          "DONAHUE COURT",
+          "Donahue Court"
+        ]
+      ],
+      "meals": [
+        "BREAKFAST",
+        "BRUNCH",
+        "LUNCH",
+        "DINNER"
+      ]
+    },
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

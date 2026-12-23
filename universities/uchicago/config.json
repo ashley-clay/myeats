@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "id": "uchicago",
+  "name": "University of Chicago",
+  "short": "UChicago",
+  "domain": "uchicago.edu",
+  "aliases": [
+    "UChicago"
+  ],
+  "city": "Chicago",
+  "state": "IL",
+  "location": {
+    "lat": 41.7897,
+    "lon": -87.5997
+  },
+  "timezone": "America/Chicago",
+  "colors": {
+    "felt": "#800000",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.uchicago.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

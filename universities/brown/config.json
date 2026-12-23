@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "id": "brown",
+  "name": "Brown University",
+  "short": "Brown",
+  "domain": "brown.edu",
+  "aliases": [],
+  "city": "Providence",
+  "state": "RI",
+  "location": {
+    "lat": 41.8268,
+    "lon": -71.4025
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#4e3629",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.brown.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "livewhale",
+        "name": "Brown Events",
+        "url": "https://events.brown.edu",
+        "page": "https://events.brown.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

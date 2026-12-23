@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "id": "duke",
+  "name": "Duke University",
+  "short": "Duke",
+  "domain": "duke.edu",
+  "aliases": [],
+  "city": "Durham",
+  "state": "NC",
+  "location": {
+    "lat": 36.0014,
+    "lon": -78.9382
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#0a2f86",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.duke.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "bedework",
+        "name": "Duke Events",
+        "url": "https://calendar.duke.edu/events/index.json",
+        "page": "https://calendar.duke.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

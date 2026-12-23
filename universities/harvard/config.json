@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "id": "harvard",
+  "name": "Harvard University",
+  "short": "Harvard",
+  "domain": "harvard.edu",
+  "aliases": [],
+  "city": "Cambridge",
+  "state": "MA",
+  "location": {
+    "lat": 42.3744,
+    "lon": -71.1169
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#a51c30",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "awaiting-authorization",
+    "page": "https://www.dining.harvard.edu",
+    "note": "Harvard posts menus online, but the site turned our reader away."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

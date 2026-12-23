@@ -1,0 +1,44 @@
+{
+  "$schema": "../schema.json",
+  "id": "washu",
+  "name": "Washington University in St. Louis",
+  "short": "WashU",
+  "domain": "wustl.edu",
+  "aliases": [
+    "WashU",
+    "Wash U",
+    "Washington University in St Louis"
+  ],
+  "city": "St. Louis",
+  "state": "MO",
+  "location": {
+    "lat": 38.6488,
+    "lon": -90.3108
+  },
+  "timezone": "America/Chicago",
+  "colors": {
+    "felt": "#a51417",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.wustl.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "WashU Happenings",
+        "url": "https://happenings.washu.edu/api/2/events",
+        "page": "https://happenings.washu.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

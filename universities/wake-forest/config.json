@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "id": "wake-forest",
+  "name": "Wake Forest University",
+  "short": "Wake Forest",
+  "domain": "wfu.edu",
+  "aliases": [],
+  "city": "Winston-Salem",
+  "state": "NC",
+  "location": {
+    "lat": 36.1335,
+    "lon": -80.2773
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#16130f",
+    "letters": "#c5a463"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.wfu.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "Wake Forest Events",
+        "url": "https://events.wfu.edu/api/2/events",
+        "page": "https://events.wfu.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

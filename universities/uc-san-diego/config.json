@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema.json",
+  "id": "uc-san-diego",
+  "name": "University of California, San Diego",
+  "short": "UC San Diego",
+  "domain": "ucsd.edu",
+  "aliases": [
+    "UCSD",
+    "University of California-San Diego"
+  ],
+  "city": "La Jolla",
+  "state": "CA",
+  "location": {
+    "lat": 32.8801,
+    "lon": -117.234
+  },
+  "timezone": "America/Los_Angeles",
+  "colors": {
+    "felt": "#17405f",
+    "letters": "#ffcd00"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.ucsd.edu",
+    "note": "The menu site’s security certificate did not pass our check, so we don’t read it."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "UC San Diego Calendar",
+        "url": "https://calendar.ucsd.edu/api/2/events",
+        "page": "https://calendar.ucsd.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

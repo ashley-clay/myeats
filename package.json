@@ -1,0 +1,61 @@
+{
+  "name": "myeats",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The open-source campus food app. Today's dining hall menus, plates built around how you eat, and free food events.",
+  "homepage": "https://ashley-clay.github.io/myeats/",
+  "repository": "github:ashley-clay/myeats",
+  "license": "MIT",
+  "author": "Ashley Clay",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm install && npm run collect && npm start",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "collect": "node collector/run.js",
+    "check-school": "node collector/check.js",
+    "new-school": "node scripts/new-school.mjs",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:app": "node scripts/build.mjs --fixtures && playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/bagel-fat-one": "^5.3.1",
+    "@fontsource/graduate": "^5.3.1",
+    "@use-gesture/vanilla": "^10.3.1",
+    "alea": "^1.0.1",
+    "canvas-confetti": "^1.9.4",
+    "d3-ease": "^3.0.2",
+    "fuse.js": "^7.5.0",
+    "ics": "^3.13.3",
+    "leaflet": "^1.9.4",
+    "lenis": "^1.3.32",
+    "lucide-static": "^1.95.0",
+    "maath": "^0.10.8",
+    "modern-normalize": "^3.0.1",
+    "motion": "^15.0.3",
+    "number-flow": "^0.6.2",
+    "open-props": "^1.7.23",
+    "qrcode-generator": "^2.0.4",
+    "simplex-noise": "^4.0.3",
+    "splitting": "^1.1.0",
+    "three": "^0.188.0",
+    "tinykeys": "^4.0.1",
+    "utopia-core": "^1.6.0",
+    "vanilla-tilt": "^1.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "ajv": "^8.20.0",
+    "browserslist": "^4.30.0",
+    "esbuild": "^0.28.2",
+    "fast-xml-parser": "^5.12.1",
+    "lightningcss": "^1.33.0",
+    "node-html-parser": "^9.0.22",
+    "node-ical": "^0.27.7",
+    "sharp": "^0.35.6"
+  }
+}

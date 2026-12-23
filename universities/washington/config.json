@@ -1,0 +1,44 @@
+{
+  "$schema": "../schema.json",
+  "id": "washington",
+  "name": "University of Washington",
+  "short": "Washington",
+  "domain": "uw.edu",
+  "aliases": [
+    "UW",
+    "U Dub",
+    "University of Washington-Seattle Campus"
+  ],
+  "city": "Seattle",
+  "state": "WA",
+  "location": {
+    "lat": 47.6553,
+    "lon": -122.3035
+  },
+  "timezone": "America/Los_Angeles",
+  "colors": {
+    "felt": "#4b2e83",
+    "letters": "#e8d9a0"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.uw.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "trumba",
+        "name": "UW Seattle Events",
+        "url": "https://www.trumba.com/calendars/sea_campus.json",
+        "page": "https://www.washington.edu/calendar/",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

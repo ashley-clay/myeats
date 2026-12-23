@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "id": "cornell",
+  "name": "Cornell University",
+  "short": "Cornell",
+  "domain": "cornell.edu",
+  "aliases": [],
+  "city": "Ithaca",
+  "state": "NY",
+  "location": {
+    "lat": 42.4475,
+    "lon": -76.483
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#b31b1b",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "awaiting-authorization",
+    "page": "https://now.dining.cornell.edu",
+    "note": "Cornell posts menus online, but its site asks apps not to read them."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "Cornell Events",
+        "url": "https://events.cornell.edu/api/2/events",
+        "page": "https://events.cornell.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

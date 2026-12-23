@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema.json",
+  "id": "johns-hopkins",
+  "name": "Johns Hopkins University",
+  "short": "Hopkins",
+  "domain": "jhu.edu",
+  "aliases": [
+    "JHU",
+    "Hopkins"
+  ],
+  "city": "Baltimore",
+  "state": "MD",
+  "location": {
+    "lat": 39.3299,
+    "lon": -76.6205
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#1b3f7a",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.jhu.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

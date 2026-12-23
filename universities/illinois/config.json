@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema.json",
+  "id": "illinois",
+  "name": "University of Illinois Urbana-Champaign",
+  "short": "Illinois",
+  "domain": "illinois.edu",
+  "aliases": [
+    "UIUC",
+    "University of Illinois at Urbana-Champaign"
+  ],
+  "city": "Champaign",
+  "state": "IL",
+  "location": {
+    "lat": 40.1062,
+    "lon": -88.2272
+  },
+  "timezone": "America/Chicago",
+  "colors": {
+    "felt": "#e04e1f",
+    "letters": "#13294b"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.illinois.edu",
+    "note": "Illinois has a menu feed, but it was empty over winter break, so it still needs a test."
+  },
+  "events": {
+    "status": "awaiting-authorization",
+    "sources": [],
+    "note": "Illinois has an events calendar, but its site asks apps not to read the feeds."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

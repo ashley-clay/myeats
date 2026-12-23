@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "A school in myEats",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "short", "domain", "city", "state", "location", "timezone", "colors", "dining", "events", "places"],
+  "definitions": {
+    "status": { "enum": ["verified", "awaiting-authorization", "unavailable"], "description": "verified only after `npm run check-school` read real data from it" },
+    "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "day": { "type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$" }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Same as the folder name" },
+    "name": { "type": "string", "minLength": 4 },
+    "short": { "type": "string", "minLength": 2, "maxLength": 14, "description": "The words on the pennant" },
+    "domain": { "type": "string", "pattern": "^[a-z0-9.-]+\\.[a-z]+$" },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "city": { "type": "string" },
+    "state": { "type": "string" },
+    "location": { "type": "object", "additionalProperties": false, "required": ["lat", "lon"], "properties": { "lat": { "type": "number", "minimum": -90, "maximum": 90 }, "lon": { "type": "number", "minimum": -180, "maximum": 180 } } },
+    "timezone": { "type": "string" },
+    "colors": { "type": "object", "additionalProperties": false, "required": ["felt", "letters"], "properties": { "felt": { "type": "string", "pattern": "^#[0-9a-f]{6}$" }, "letters": { "type": "string", "pattern": "^#[0-9a-f]{6}$" } } },
+    "dining": {
+      "type": "object", "additionalProperties": false, "required": ["status", "page"],
+      "properties": { "status": { "$ref": "#/definitions/status" }, "connector": { "type": "string" }, "url": { "$ref": "#/definitions/url" }, "page": { "$ref": "#/definitions/url", "description": "The menu page a student would open" }, "options": { "type": "object" }, "verifiedOn": { "$ref": "#/definitions/day" }, "note": { "type": "string" } },
+      "if": { "properties": { "status": { "const": "verified" } } }, "then": { "required": ["connector", "url", "verifiedOn"] }, "else": { "required": ["note"] }
+    },
+    "events": {
+      "type": "object", "additionalProperties": false, "required": ["status", "sources"],
+      "properties": { "status": { "$ref": "#/definitions/status" }, "note": { "type": "string" }, "sources": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["connector", "name", "url", "page", "verifiedOn"], "properties": { "connector": { "type": "string" }, "name": { "type": "string" }, "url": { "$ref": "#/definitions/url" }, "page": { "$ref": "#/definitions/url" }, "options": { "type": "object" }, "verifiedOn": { "$ref": "#/definitions/day" } } } } },
+      "if": { "properties": { "status": { "const": "verified" } } }, "then": { "properties": { "sources": { "minItems": 1 } } }, "else": { "required": ["note"], "properties": { "sources": { "maxItems": 0 } } }
+    },
+    "places": { "type": "object", "additionalProperties": false, "required": ["connector", "radius"], "properties": { "connector": { "const": "openstreetmap" }, "radius": { "type": "number", "minimum": 200, "maximum": 5000 } } }
+  }
+}

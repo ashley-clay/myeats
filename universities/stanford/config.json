@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "id": "stanford",
+  "name": "Stanford University",
+  "short": "Stanford",
+  "domain": "stanford.edu",
+  "aliases": [],
+  "city": "Stanford",
+  "state": "CA",
+  "location": {
+    "lat": 37.4275,
+    "lon": -122.1697
+  },
+  "timezone": "America/Los_Angeles",
+  "colors": {
+    "felt": "#8c1515",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.stanford.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "Stanford Events",
+        "url": "https://events.stanford.edu/api/2/events",
+        "page": "https://events.stanford.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

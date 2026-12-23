@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema.json",
+  "id": "uc-irvine",
+  "name": "University of California, Irvine",
+  "short": "UC Irvine",
+  "domain": "uci.edu",
+  "aliases": [
+    "UCI",
+    "University of California-Irvine"
+  ],
+  "city": "Irvine",
+  "state": "CA",
+  "location": {
+    "lat": 33.6405,
+    "lon": -117.8443
+  },
+  "timezone": "America/Los_Angeles",
+  "colors": {
+    "felt": "#1b5e97",
+    "letters": "#ffd200"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.uci.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "ical",
+        "name": "ZotSpot",
+        "url": "https://zotspot.uci.edu/ical/uci/ical_uci.ics",
+        "page": "https://zotspot.uci.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

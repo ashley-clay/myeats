@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "id": "northeastern",
+  "name": "Northeastern University",
+  "short": "Northeastern",
+  "domain": "northeastern.edu",
+  "aliases": [
+    "NEU"
+  ],
+  "city": "Boston",
+  "state": "MA",
+  "location": {
+    "lat": 42.3398,
+    "lon": -71.0892
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#c8102e",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.northeastern.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "Northeastern Calendar",
+        "url": "https://calendar.northeastern.edu/api/2/events",
+        "page": "https://calendar.northeastern.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

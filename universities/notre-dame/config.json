@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "id": "notre-dame",
+  "name": "University of Notre Dame",
+  "short": "Notre Dame",
+  "domain": "nd.edu",
+  "aliases": [],
+  "city": "Notre Dame",
+  "state": "IN",
+  "location": {
+    "lat": 41.703,
+    "lon": -86.239
+  },
+  "timezone": "America/Indiana/Indianapolis",
+  "colors": {
+    "felt": "#0c2340",
+    "letters": "#d9a83c"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://dining.nd.edu",
+    "note": "We could not find a daily menu that is posted for everyone."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "notredame",
+        "name": "Notre Dame Events",
+        "url": "https://events.nd.edu/events.json",
+        "page": "https://events.nd.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

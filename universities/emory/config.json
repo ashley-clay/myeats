@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema.json",
+  "id": "emory",
+  "name": "Emory University",
+  "short": "Emory",
+  "domain": "emory.edu",
+  "aliases": [],
+  "city": "Atlanta",
+  "state": "GA",
+  "location": {
+    "lat": 33.7925,
+    "lon": -84.324
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#12307a",
+    "letters": "#f2b51f"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "bonappetit",
+    "url": "https://emoryatlanta.cafebonappetit.com",
+    "page": "https://emoryatlanta.cafebonappetit.com",
+    "options": {
+      "halls": [
+        [
+          "dobbs-common-table",
+          "Dobbs Common Table"
+        ],
+        [
+          "cox",
+          "Cox Hall"
+        ],
+        [
+          "duc-ling",
+          "DUC-ling"
+        ]
+      ]
+    },
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "trumba",
+        "name": "Emory Events",
+        "url": "https://www.trumba.com/calendars/emory-events.json",
+        "page": "https://events.emory.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

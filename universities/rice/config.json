@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "id": "rice",
+  "name": "Rice University",
+  "short": "Rice",
+  "domain": "rice.edu",
+  "aliases": [],
+  "city": "Houston",
+  "state": "TX",
+  "location": {
+    "lat": 29.7174,
+    "lon": -95.4018
+  },
+  "timezone": "America/Chicago",
+  "colors": {
+    "felt": "#00205b",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.rice.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

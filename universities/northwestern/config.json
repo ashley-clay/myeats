@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "id": "northwestern",
+  "name": "Northwestern University",
+  "short": "Northwestern",
+  "domain": "northwestern.edu",
+  "aliases": [],
+  "city": "Evanston",
+  "state": "IL",
+  "location": {
+    "lat": 42.0565,
+    "lon": -87.6753
+  },
+  "timezone": "America/Chicago",
+  "colors": {
+    "felt": "#4e2a84",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.northwestern.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "Northwestern has a feed builder, but a feed has to be made by someone at the school."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

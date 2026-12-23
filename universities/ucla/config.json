@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "id": "ucla",
+  "name": "University of California, Los Angeles",
+  "short": "UCLA",
+  "domain": "ucla.edu",
+  "aliases": [
+    "UCLA",
+    "University of California-Los Angeles"
+  ],
+  "city": "Los Angeles",
+  "state": "CA",
+  "location": {
+    "lat": 34.0689,
+    "lon": -118.4452
+  },
+  "timezone": "America/Los_Angeles",
+  "colors": {
+    "felt": "#2f74ae",
+    "letters": "#ffd100"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "ucla",
+    "url": "https://dining.ucla.edu/menus-at-a-glance/",
+    "page": "https://dining.ucla.edu/menus-at-a-glance/",
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

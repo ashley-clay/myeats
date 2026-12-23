@@ -1,0 +1,22 @@
+name: I found food
+description: Tell your campus about free food, or that it's gone. It shows in myEats for a few hours.
+title: '[Food] '
+labels: [food-report]
+body:
+  - type: markdown
+    attributes: { value: 'This post is public. Leave out names, phone numbers and photos of people.' }
+  - type: input
+    id: university
+    attributes: { label: University, description: The app fills this in for you. By hand, end with the school's id in brackets., placeholder: 'Rice University (rice)' }
+    validations: { required: true }
+  - type: dropdown
+    id: what
+    attributes: { label: What happened?, options: [I found free food, This event has food, Food is running out, Food is gone, The event was canceled, The location has changed] }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Where is it?, placeholder: Building and room }
+    validations: { required: true }
+  - type: textarea
+    id: about
+    attributes: { label: What is it?, description: What food, how much is left, who can have some. You can add a photo of the food. }

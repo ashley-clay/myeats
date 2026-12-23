@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "id": "boston-university",
+  "name": "Boston University",
+  "short": "BU",
+  "domain": "bu.edu",
+  "aliases": [
+    "BU"
+  ],
+  "city": "Boston",
+  "state": "MA",
+  "location": {
+    "lat": 42.3505,
+    "lon": -71.1054
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#cc1b1b",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.bu.edu/dining/",
+    "note": "BU posts menus that look readable. The halls were closed over winter break, so they still need a test."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "BU Today Events",
+        "url": "https://butodayevents.bu.edu/api/2/events",
+        "page": "https://butodayevents.bu.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

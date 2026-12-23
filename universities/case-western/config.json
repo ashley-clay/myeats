@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema.json",
+  "id": "case-western",
+  "name": "Case Western Reserve University",
+  "short": "Case Western",
+  "domain": "case.edu",
+  "aliases": [
+    "CWRU"
+  ],
+  "city": "Cleveland",
+  "state": "OH",
+  "location": {
+    "lat": 41.5043,
+    "lon": -81.6084
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#123b6d",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "bonappetit",
+    "url": "https://case.cafebonappetit.com",
+    "page": "https://case.cafebonappetit.com",
+    "options": {
+      "halls": [
+        [
+          "fribley",
+          "Fribley Commons"
+        ],
+        [
+          "leutner-cafe",
+          "Leutner Commons"
+        ],
+        [
+          "tomlinson-marketplace",
+          "Tomlinson Marketplace"
+        ]
+      ]
+    },
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "ical",
+        "name": "CampusGroups",
+        "url": "https://community.case.edu/ical/cwru/ical_cwru.ics",
+        "page": "https://community.case.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

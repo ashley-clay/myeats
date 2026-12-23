@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "id": "rochester",
+  "name": "University of Rochester",
+  "short": "Rochester",
+  "domain": "rochester.edu",
+  "aliases": [],
+  "city": "Rochester",
+  "state": "NY",
+  "location": {
+    "lat": 43.1284,
+    "lon": -77.6289
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#0b2f63",
+    "letters": "#ffd100"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.rochester.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "Rochester Events",
+        "url": "https://events.rochester.edu/api/2/events",
+        "page": "https://events.rochester.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

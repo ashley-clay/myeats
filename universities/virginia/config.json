@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema.json",
+  "id": "virginia",
+  "name": "University of Virginia",
+  "short": "Virginia",
+  "domain": "virginia.edu",
+  "aliases": [
+    "UVA",
+    "University of Virginia-Main Campus"
+  ],
+  "city": "Charlottesville",
+  "state": "VA",
+  "location": {
+    "lat": 38.0356,
+    "lon": -78.5034
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#232d4b",
+    "letters": "#f28c3c"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.virginia.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

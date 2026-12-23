@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "id": "wisconsin",
+  "name": "University of Wisconsin-Madison",
+  "short": "Wisconsin",
+  "domain": "wisc.edu",
+  "aliases": [
+    "UW Madison"
+  ],
+  "city": "Madison",
+  "state": "WI",
+  "location": {
+    "lat": 43.0757,
+    "lon": -89.404
+  },
+  "timezone": "America/Chicago",
+  "colors": {
+    "felt": "#c5050c",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.wisc.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "wisconsin",
+        "name": "UW-Madison Events",
+        "url": "https://today.wisc.edu/events.json",
+        "page": "https://today.wisc.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

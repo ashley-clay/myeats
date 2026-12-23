@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema.json",
+  "id": "penn",
+  "name": "University of Pennsylvania",
+  "short": "Penn",
+  "domain": "upenn.edu",
+  "aliases": [
+    "UPenn",
+    "Penn"
+  ],
+  "city": "Philadelphia",
+  "state": "PA",
+  "location": {
+    "lat": 39.9522,
+    "lon": -75.1932
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#01256e",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "bonappetit",
+    "url": "https://university-of-pennsylvania.cafebonappetit.com",
+    "page": "https://university-of-pennsylvania.cafebonappetit.com",
+    "options": {
+      "halls": [
+        [
+          "1920-commons",
+          "1920 Commons"
+        ],
+        [
+          "hill-house",
+          "Hill House"
+        ],
+        [
+          "kings-court-english-house",
+          "Kings Court English House"
+        ],
+        [
+          "lauder-college-house",
+          "Lauder College House"
+        ],
+        [
+          "falk-dining-commons",
+          "Falk Dining Commons"
+        ],
+        [
+          "quaker-kitchen",
+          "Quaker Kitchen"
+        ]
+      ]
+    },
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

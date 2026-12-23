@@ -1,0 +1,11 @@
+name: I have an idea
+description: A feature that would help students eat better on campus
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: What is hard today? }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What would help? }

@@ -1,0 +1,7 @@
+{
+  "id": "test-south", "name": "Southtest University", "short": "Southtest", "domain": "test-south.example", "aliases": [], "city": "Testville", "state": "TS",
+  "location": { "lat": 33, "lon": -84 }, "timezone": "America/New_York", "colors": { "felt": "#5b3a9e", "letters": "#ffffff" },
+  "dining": { "status": "verified", "connector": "fixture", "url": "https://test-south.example/menu", "page": "https://test-south.example/menu", "verifiedOn": "2026-01-01" },
+  "events": { "status": "verified", "sources": [{ "connector": "fixture", "name": "Test calendar", "url": "https://test-south.example/events", "page": "https://test-south.example/events", "verifiedOn": "2026-01-01" }] },
+  "places": { "connector": "openstreetmap", "radius": 1500 }
+}

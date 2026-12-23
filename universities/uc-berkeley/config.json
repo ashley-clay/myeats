@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema.json",
+  "id": "uc-berkeley",
+  "name": "University of California, Berkeley",
+  "short": "Berkeley",
+  "domain": "berkeley.edu",
+  "aliases": [
+    "UC Berkeley",
+    "Cal",
+    "University of California-Berkeley"
+  ],
+  "city": "Berkeley",
+  "state": "CA",
+  "location": {
+    "lat": 37.8719,
+    "lon": -122.2585
+  },
+  "timezone": "America/Los_Angeles",
+  "colors": {
+    "felt": "#0a2c55",
+    "letters": "#fdb515"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "berkeley",
+    "url": "https://dining.berkeley.edu/menus/",
+    "page": "https://dining.berkeley.edu/menus/",
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "livewhale",
+        "name": "Berkeley Events",
+        "url": "https://events.berkeley.edu",
+        "page": "https://events.berkeley.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "id": "vanderbilt",
+  "name": "Vanderbilt University",
+  "short": "Vanderbilt",
+  "domain": "vanderbilt.edu",
+  "aliases": [
+    "Vandy"
+  ],
+  "city": "Nashville",
+  "state": "TN",
+  "location": {
+    "lat": 36.1447,
+    "lon": -86.8027
+  },
+  "timezone": "America/Chicago",
+  "colors": {
+    "felt": "#1c1a17",
+    "letters": "#d8b56a"
+  },
+  "dining": {
+    "status": "awaiting-authorization",
+    "page": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
+    "note": "Vanderbilt menus are posted through NetNutrition, which asks apps not to read them without permission."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "engage",
+        "name": "AnchorLink",
+        "url": "https://anchorlink.vanderbilt.edu/events.rss",
+        "page": "https://anchorlink.vanderbilt.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema.json",
+  "id": "ohio-state",
+  "name": "The Ohio State University",
+  "short": "Ohio State",
+  "domain": "osu.edu",
+  "aliases": [
+    "OSU",
+    "Ohio State University-Main Campus"
+  ],
+  "city": "Columbus",
+  "state": "OH",
+  "location": {
+    "lat": 40.0017,
+    "lon": -83.0197
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#ba0c2f",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.osu.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

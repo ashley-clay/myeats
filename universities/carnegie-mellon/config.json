@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "id": "carnegie-mellon",
+  "name": "Carnegie Mellon University",
+  "short": "CMU",
+  "domain": "cmu.edu",
+  "aliases": [
+    "CMU"
+  ],
+  "city": "Pittsburgh",
+  "state": "PA",
+  "location": {
+    "lat": 40.4433,
+    "lon": -79.9436
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#c41230",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.cmu.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

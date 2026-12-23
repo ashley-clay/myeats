@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "id": "caltech",
+  "name": "California Institute of Technology",
+  "short": "Caltech",
+  "domain": "caltech.edu",
+  "aliases": [
+    "Caltech"
+  ],
+  "city": "Pasadena",
+  "state": "CA",
+  "location": {
+    "lat": 34.1377,
+    "lon": -118.1253
+  },
+  "timezone": "America/Los_Angeles",
+  "colors": {
+    "felt": "#d9560b",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.caltech.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

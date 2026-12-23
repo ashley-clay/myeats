@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "id": "yale",
+  "name": "Yale University",
+  "short": "Yale",
+  "domain": "yale.edu",
+  "aliases": [],
+  "city": "New Haven",
+  "state": "CT",
+  "location": {
+    "lat": 41.3111,
+    "lon": -72.9267
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#0f3b7a",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "awaiting-authorization",
+    "page": "https://www.yale.edu",
+    "note": "Yale menus are posted through Nutrislice, which asks apps not to read them without permission."
+  },
+  "events": {
+    "status": "awaiting-authorization",
+    "sources": [],
+    "note": "Yale has an events calendar, but its site asks apps not to read it."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+tests/fixtures/data/
+test-results/
+playwright-report/
+src/data/universities.json
+src/data/icons.json
+.DS_Store

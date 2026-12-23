@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "id": "tufts",
+  "name": "Tufts University",
+  "short": "Tufts",
+  "domain": "tufts.edu",
+  "aliases": [],
+  "city": "Medford",
+  "state": "MA",
+  "location": {
+    "lat": 42.4075,
+    "lon": -71.119
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#4a92cf",
+    "letters": "#fff6e4"
+  },
+  "dining": {
+    "status": "awaiting-authorization",
+    "page": "https://www.tufts.edu",
+    "note": "Tufts menus are posted through Nutrislice, which asks apps not to read them without permission."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "trumba",
+        "name": "Tufts Events",
+        "url": "https://www.trumba.com/calendars/tufts.json",
+        "page": "https://events.tufts.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

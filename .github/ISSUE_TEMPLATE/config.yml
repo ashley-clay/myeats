@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/ashley-clay/myeats/discussions
+    about: Not sure if it's a bug? Start here.
+  - name: Report a security problem
+    url: https://github.com/ashley-clay/myeats/security/advisories/new
+    about: Please keep security problems private until they're fixed.

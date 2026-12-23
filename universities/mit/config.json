@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema.json",
+  "id": "mit",
+  "name": "Massachusetts Institute of Technology",
+  "short": "MIT",
+  "domain": "mit.edu",
+  "aliases": [
+    "MIT"
+  ],
+  "city": "Cambridge",
+  "state": "MA",
+  "location": {
+    "lat": 42.3601,
+    "lon": -71.0942
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#8a1f2e",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "bonappetit",
+    "url": "https://mit.cafebonappetit.com",
+    "page": "https://mit.cafebonappetit.com",
+    "options": {
+      "halls": [
+        [
+          "the-howard-dining-hall-at-maseeh",
+          "Maseeh Hall"
+        ],
+        [
+          "new-vassar",
+          "New Vassar"
+        ],
+        [
+          "baker",
+          "Baker House"
+        ],
+        [
+          "simmons",
+          "Simmons Hall"
+        ],
+        [
+          "next",
+          "Next House"
+        ],
+        [
+          "mccormick",
+          "McCormick Hall"
+        ]
+      ]
+    },
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "MIT Events",
+        "url": "https://calendar.mit.edu/api/2/events",
+        "page": "https://calendar.mit.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

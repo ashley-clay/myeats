@@ -1,0 +1,44 @@
+{
+  "$schema": "../schema.json",
+  "id": "boston-college",
+  "name": "Boston College",
+  "short": "BC",
+  "domain": "bc.edu",
+  "aliases": [
+    "BC"
+  ],
+  "city": "Chestnut Hill",
+  "state": "MA",
+  "location": {
+    "lat": 42.3355,
+    "lon": -71.1685
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#7a1f2f",
+    "letters": "#d8c08a"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "bostoncollege",
+    "url": "https://web.bc.edu/dining/menu/todayMenu_PROD.json",
+    "page": "https://www.bc.edu/bc-web/offices/auxiliary-services/sites/dining/locations/dining-menus.html",
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "BC Events",
+        "url": "https://events.bc.edu/api/2/events",
+        "page": "https://events.bc.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

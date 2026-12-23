@@ -1,0 +1,5 @@
+// Trumba calendars, read from the JSON feed that powers their public calendar pages.
+import { localTime, plain } from '../shared.js';
+export const about = 'Trumba calendar feeds (.json)';
+export const parse = (list, tz) => list.filter(e => !e.canceled).map(e => { const f = Object.fromEntries((e.customFields || []).map(x => [plain(x.label).toLowerCase(), plain(x.value)])), at = (t, off) => off ? Date.parse(t + off.slice(0, 3) + ':' + off.slice(3)) : localTime(t, tz); return { id: String(e.eventID), title: plain(e.title), host: f.sponsor || f['sponsoring organization'] || f['host organization'] || '', start: at(e.startDateTime, e.startTimeZoneOffset), end: at(e.endDateTime, e.endTimeZoneOffset), allDay: !!e.allDay, place: plain(e.location), lat: null, lon: null, text: [plain(e.description), f.cost || f.price || f['admission'] || ''].join('. '), registration: !!e.openSignUp, url: e.permaLinkUrl, rsvp: e.openSignUp ? e.permaLinkUrl : '' }; });
+export const read = async ({ url, http, tz }) => parse(await http.getJson(url), tz);

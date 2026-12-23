@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "id": "unc",
+  "name": "University of North Carolina at Chapel Hill",
+  "short": "Carolina",
+  "domain": "unc.edu",
+  "aliases": [
+    "UNC"
+  ],
+  "city": "Chapel Hill",
+  "state": "NC",
+  "location": {
+    "lat": 35.9049,
+    "lon": -79.0469
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#4f8cc4",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "awaiting-authorization",
+    "page": "https://dining.unc.edu",
+    "note": "UNC posts menus online, but its site asks apps not to read them by date."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "The calendar’s security certificate did not pass our check, so we don’t read it."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

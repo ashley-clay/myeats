@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema.json",
+  "id": "uc-santa-barbara",
+  "name": "University of California, Santa Barbara",
+  "short": "UCSB",
+  "domain": "ucsb.edu",
+  "aliases": [
+    "UCSB",
+    "University of California-Santa Barbara"
+  ],
+  "city": "Santa Barbara",
+  "state": "CA",
+  "location": {
+    "lat": 34.414,
+    "lon": -119.8489
+  },
+  "timezone": "America/Los_Angeles",
+  "colors": {
+    "felt": "#0a3a66",
+    "letters": "#febc11"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "ucsb",
+    "url": "https://apps.dining.ucsb.edu/menu/day",
+    "page": "https://apps.dining.ucsb.edu/menu/day",
+    "options": {
+      "halls": [
+        [
+          "carrillo",
+          "Carrillo"
+        ],
+        [
+          "de-la-guerra",
+          "De La Guerra"
+        ],
+        [
+          "ortega",
+          "Ortega"
+        ],
+        [
+          "portola",
+          "Portola"
+        ]
+      ]
+    },
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "UCSB Campus Calendar",
+        "url": "https://www.campuscalendar.ucsb.edu/api/2/events",
+        "page": "https://www.campuscalendar.ucsb.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

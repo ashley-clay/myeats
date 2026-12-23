@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "id": "lehigh",
+  "name": "Lehigh University",
+  "short": "Lehigh",
+  "domain": "lehigh.edu",
+  "aliases": [],
+  "city": "Bethlehem",
+  "state": "PA",
+  "location": {
+    "lat": 40.6069,
+    "lon": -75.3783
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#5a3a1e",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.lehigh.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "Lehigh Events",
+        "url": "https://eventscalendar.lehigh.edu/api/2/events",
+        "page": "https://eventscalendar.lehigh.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

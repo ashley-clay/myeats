@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "id": "georgetown",
+  "name": "Georgetown University",
+  "short": "Georgetown",
+  "domain": "georgetown.edu",
+  "aliases": [],
+  "city": "Washington",
+  "state": "DC",
+  "location": {
+    "lat": 38.9076,
+    "lon": -77.0723
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#0b2349",
+    "letters": "#c8ccd1"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.georgetown.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "No open event calendar found yet. You can help add one."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

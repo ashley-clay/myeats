@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema.json",
+  "id": "ut-austin",
+  "name": "The University of Texas at Austin",
+  "short": "Texas",
+  "domain": "utexas.edu",
+  "aliases": [
+    "UT Austin"
+  ],
+  "city": "Austin",
+  "state": "TX",
+  "location": {
+    "lat": 30.2849,
+    "lon": -97.7341
+  },
+  "timezone": "America/Chicago",
+  "colors": {
+    "felt": "#bf5700",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "foodpro",
+    "url": "https://hf-foodpro.austin.utexas.edu/foodpro/longmenu.aspx",
+    "page": "https://hf-foodpro.austin.utexas.edu/foodpro/shortmenu.aspx?sName=University+Housing+and+Dining&naFlag=1",
+    "options": {
+      "halls": [
+        [
+          "12",
+          "J2 Dining"
+        ],
+        [
+          "03",
+          "Kins Dining"
+        ]
+      ],
+      "meals": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ],
+      "query": {
+        "sName": "University Housing and Dining",
+        "naFlag": "1"
+      }
+    },
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "localist",
+        "name": "UT Austin Calendar",
+        "url": "https://calendar.utexas.edu/api/2/events",
+        "page": "https://calendar.utexas.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

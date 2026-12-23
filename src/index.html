@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>myEats: your campus has food</title>
+<meta name="description" content="Today’s dining hall menus, plates built around how you eat, and free food events at your college. Free, open source, no account.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://ashley-clay.github.io/myeats/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="myEats">
+<meta property="og:title" content="Your campus has food. You just have to find it.">
+<meta property="og:description" content="Dining hall menus, personalized plates and free food events. Free, open source, no account.">
+<meta property="og:url" content="https://ashley-clay.github.io/myeats/"><meta property="og:image" content="https://ashley-clay.github.io/myeats/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="myEats"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!--SPLASH-->
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="boot">
+<header class="bar"><a class="logo" href="#plate" aria-label="myEats home"></a><nav id="nav" aria-label="Main"></nav><button type="button" id="school" data-act="school" hidden></button></header>
+<main id="app"><div class="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="96" height="96"></div></main>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:40px;font:18px system-ui">myEats needs JavaScript turned on to build your plates.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

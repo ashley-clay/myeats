@@ -1,0 +1,21 @@
+name: Add or connect a university
+description: Your school is missing, or you know where its menus or events are posted
+title: '[School] '
+labels: [university]
+body:
+  - type: input
+    id: school
+    attributes: { label: University, placeholder: Howard University }
+    validations: { required: true }
+  - type: input
+    id: domain
+    attributes: { label: Website, placeholder: howard.edu }
+  - type: input
+    id: menus
+    attributes: { label: Where are the dining menus?, description: Paste the web address of the page students open. }
+  - type: input
+    id: events
+    attributes: { label: Where is the events calendar?, description: Paste the web address. }
+  - type: checkboxes
+    id: help
+    attributes: { label: Can you help?, options: [{ label: I'd like to add it myself with a pull request }, { label: I can check that the menu matches the real dining hall }] }

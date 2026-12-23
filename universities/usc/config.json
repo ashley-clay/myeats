@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "id": "usc",
+  "name": "University of Southern California",
+  "short": "USC",
+  "domain": "usc.edu",
+  "aliases": [
+    "USC"
+  ],
+  "city": "Los Angeles",
+  "state": "CA",
+  "location": {
+    "lat": 34.0224,
+    "lon": -118.2851
+  },
+  "timezone": "America/Los_Angeles",
+  "colors": {
+    "felt": "#990d1c",
+    "letters": "#ffcc00"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://hospitality.usc.edu/dining-hall-menus/",
+    "note": "USC posts menus online. Nobody has written the reader for them yet."
+  },
+  "events": {
+    "status": "unavailable",
+    "sources": [],
+    "note": "The calendar’s security certificate did not pass our check, so we don’t read it."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

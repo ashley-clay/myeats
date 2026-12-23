@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "id": "nyu",
+  "name": "New York University",
+  "short": "NYU",
+  "domain": "nyu.edu",
+  "aliases": [
+    "NYU"
+  ],
+  "city": "New York",
+  "state": "NY",
+  "location": {
+    "lat": 40.7295,
+    "lon": -73.9965
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#57068c",
+    "letters": "#ffffff"
+  },
+  "dining": {
+    "status": "unavailable",
+    "page": "https://www.nyu.edu",
+    "note": "No open menu source found yet. You can help add one."
+  },
+  "events": {
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "livewhale",
+        "name": "NYU Events",
+        "url": "https://events.nyu.edu",
+        "page": "https://events.nyu.edu",
+        "verifiedOn": "2026-12-22"
+      }
+    ]
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}

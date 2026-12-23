@@ -1,0 +1,63 @@
+{
+  "$schema": "../schema.json",
+  "id": "princeton",
+  "name": "Princeton University",
+  "short": "Princeton",
+  "domain": "princeton.edu",
+  "aliases": [],
+  "city": "Princeton",
+  "state": "NJ",
+  "location": {
+    "lat": 40.3466,
+    "lon": -74.6569
+  },
+  "timezone": "America/New_York",
+  "colors": {
+    "felt": "#ee7624",
+    "letters": "#16130f"
+  },
+  "dining": {
+    "status": "verified",
+    "connector": "princeton",
+    "url": "https://menus.princeton.edu/dining/_Foodpro/online-menu/menuDetails.asp",
+    "page": "https://menus.princeton.edu/dining/_Foodpro/online-menu/",
+    "options": {
+      "halls": [
+        [
+          "01",
+          "Rockefeller & Mathey Colleges"
+        ],
+        [
+          "03",
+          "Forbes College"
+        ],
+        [
+          "08",
+          "Whitman & Butler Colleges"
+        ],
+        [
+          "06",
+          "Yeh College & New College West"
+        ],
+        [
+          "04",
+          "Graduate College"
+        ],
+        [
+          "05",
+          "Center for Jewish Life"
+        ]
+      ]
+    },
+    "verifiedOn": "2026-12-22"
+  },
+  "events": {
+    "status": "awaiting-authorization",
+    "sources": [],
+    "note": "Princeton has an events calendar, but the site turned our reader away."
+  },
+  "places": {
+    "connector": "openstreetmap",
+    "radius": 1500
+  }
+}
