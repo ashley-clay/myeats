@@ -22,9 +22,16 @@
     "note": "No open menu source found yet. You can help add one."
   },
   "events": {
-    "status": "unavailable",
-    "sources": [],
-    "note": "No open event calendar found yet. You can help add one."
+    "status": "verified",
+    "sources": [
+      {
+        "connector": "livewhale",
+        "name": "Georgetown Events",
+        "url": "https://events.georgetown.edu",
+        "page": "https://events.georgetown.edu",
+        "verifiedOn": "2026-12-23"
+      }
+    ]
   },
   "places": {
     "connector": "openstreetmap",
